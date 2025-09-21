@@ -1,0 +1,52 @@
+{
+  "name": "Multi-Language Development Environment",
+  "image": "mcr.microsoft.com/devcontainers/universal:2-linux",
+  "features": {
+    // 基础的通用工具，这个镜像自带了大部分，这里作为示例
+    "ghcr.io/devcontainers/features/common-utils:2": {},
+    
+    //如果需要特定版本的Go，可以使用go feature
+    "ghcr.io/devcontainers/features/go:1": {
+      "version": "latest"
+    },
+    
+    // 如果需要特定版本的Rust，可以使用rust feature
+    "ghcr.io/devcontainers/features/rust:1": {
+      "version": "latest"
+    },
+
+    // 如果需要特定版本的Python，可以使用python feature
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "latest"
+    },
+
+    // 如果需要特定的C++工具链，可以添加相应feature
+    "ghcr.io/devcontainers/features/cpp:1": {
+      "version": "latest"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "settings": {
+        // 全局 VS Code 设置
+        "terminal.integrated.defaultProfile.linux": "zsh",
+        "go.gopath": "/go"
+      },
+      "extensions": [
+        // Go 语言相关扩展
+        "golang.go",
+        // Rust 语言相关扩展
+        "rust-lang.rust-analyzer",
+        "tamasfe.even-better-toml",
+        // C++ 语言相关扩展
+        "ms-vscode.cpptools",
+        "ms-vscode.cmake-tools",
+        // Python 语言相关扩展
+        "ms-python.python",
+        "ms-python.vscode-pylance"
+      ]
+    }
+  },
+  "forwardPorts": [],
+  "postCreateCommand": ""
+}
